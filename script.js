@@ -17,16 +17,19 @@ function toggleMenu(){
 }
 
     function filterProjects(category) {
-        let projects = document.querySelectorAll('.moni, .atm');
-        projects.forEach(project => {
-            if (category === 'all') {
-                project.style.display = 'block';
-            } else if (project.classList.contains(category)) {
-                project.style.display = 'block';
-            } else {
-                project.style.display = 'none';
-            }
+        let projects = document.querySelectorAll('.moni, .atm, .AyoSched');
+        let container = document.querySelector('.ProjectContainer');
+            projects.forEach(project => {
+                if (category === 'all') {
+                    project.style.display = 'block';
+                } else if (project.classList.contains(category)) {
+                    project.style.display = 'block';
+                } else {
+                    project.style.display = 'none';
+                }
         });
+        container.classList.toggle('finished', category === 'finished');
+        container.classList.toggle('ongoing', category === 'ongoing');
     }
 
 const sections = document.querySelectorAll("section");
